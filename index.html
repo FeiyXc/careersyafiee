@@ -18,9 +18,33 @@ html{
 }
 
 body{
-    background:linear-gradient(135deg,#0f172a,#1e293b,#020617);
-    color:white;
-    line-height:1.6;
+    background:linear-gradient(
+        -45deg,
+        #b397ff,
+        #2b1c42,
+        #3c2a4f,
+        #241b2f
+    );
+
+    background-size:400% 400%;
+
+    animation:gradientMove 3s ease infinite;
+}
+
+@keyframes gradientMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
 }
 
 header{
@@ -28,7 +52,7 @@ header{
     justify-content:space-between;
     align-items:center;
     padding:20px 10%;
-    background:linear-gradient(90deg,#111827,#1e293b);
+    background:linear-gradient(90deg,#241b2f,#372c48);
     position:sticky;
     top:0;
 }
@@ -36,7 +60,8 @@ header{
 .logo{
     font-size:1.5rem;
     font-weight:bold;
-    color:#38bdf8;
+    color:#CBA6F7;
+    text-shadow:0 0 15px rgba(203,166,247,0.4);
 }
 
 nav a{
@@ -47,7 +72,7 @@ nav a{
 }
 
 nav a:hover{
-    color:#38bdf8;
+    color:#CBA6F7;
 }
 
 .hero{
@@ -64,7 +89,7 @@ nav a:hover{
 }
 
 .hero-content span{
-    color:#38bdf8;
+    color:#CBA6F7;
 }
 
 .hero-content p{
@@ -76,8 +101,8 @@ nav a:hover{
 .btn{
     display:inline-block;
     padding:12px 25px;
-    background:#38bdf8;
-    color:black;
+    background:#CBA6F7;
+    color:#241b2f;
     text-decoration:none;
     border-radius:8px;
     font-weight:bold;
@@ -88,11 +113,39 @@ section{
     border-bottom:1px solid rgba(255,255,255,0.05);
 }
 
+.typing{
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:3px solid #CBA6F7;
+
+    animation:
+        typing 3s steps(20,end),
+        blink .7s infinite;
+}
+
+@keyframes typing{
+    from{
+        width:0;
+    }
+
+    to{
+        width:100%;
+    }
+}
+
+@keyframes blink{
+    50%{
+        border-color:transparent;
+    }
+}
+
+
 .section-title{
     font-size:2rem;
     margin-bottom:30px;
-    color:#38bdf8;
+    color:#CBA6F7;
     text-align:center;
+    text-shadow:0 0 15px rgba(203,166,247,0.4);
 }
 
 .about{
@@ -109,9 +162,15 @@ section{
 }
 
 .skill{
-    background:#1e293b;
+    background:#2d2438;
     padding:12px 20px;
     border-radius:8px;
+    border:1px solid #CBA6F7;
+}
+
+.skill:hover{
+    background:#CBA6F7;
+    color:#241b2f;
 }
 
 .projects{
@@ -120,21 +179,26 @@ section{
     gap:25px;
 }
 
+.project-link{
+    text-decoration:none;
+    color:inherit;
+}
+
 .card{
-    background:#1e293b;
+    background:#493e56;
     padding:25px;
     border-radius:15px;
-    border:1px solid rgba(56,189,248,0.3);
+    border:1px solid rgba(203,166,247,0.3);
     transition:.3s;
 }
 
 .card:hover{
     transform:translateY(-5px);
-    box-shadow:0 0 20px rgba(56,189,248,0.4);
+    box-shadow:0 0 20px rgba(203,166,247,0.4);
 }
 
 .card h3{
-    color:#38bdf8;
+    color:#CBA6F7;
     margin-bottom:10px;
 }
 
@@ -147,7 +211,7 @@ section{
 }
 
 .contact a{
-    color:#38bdf8;
+    color:#CBA6F7;
     text-decoration:none;
 }
 
@@ -170,7 +234,8 @@ footer{
     }
 }
 </style>
-
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
@@ -188,7 +253,8 @@ footer{
 
 <section class="hero">
     <div class="hero-content">
-        <h1>Hi, I'm <span>Syafiee</span> 👋</h1>
+        <h1 class="typing">
+            Hi, I'm Syafiee 👋</h1>
 
         <p>
             Third-Year Data Engineering Student at UNIMAS
@@ -220,14 +286,45 @@ footer{
     <h2 class="section-title">Skills</h2>
 
     <div class="skills-container">
-        <div class="skill">Python</div>
-        <div class="skill">SQL</div>
-        <div class="skill">HTML</div>
-        <div class="skill">Machine Learning</div>
-        <div class="skill">Figma</div>
-        <div class="skill">Web Development</div>
-        <div class="skill">Mobile App Design</div>
-        <div class="skill">UI/UX Design</div>
+        <div class="skill">
+    <i class="fa-brands fa-python"></i>
+    Python
+        </div>
+
+        <div class="skill">
+            <i class="fa-solid fa-database"></i>
+            SQL
+        </div>
+
+        <div class="skill">
+            <i class="fa-brands fa-html5"></i>
+            HTML
+        </div>
+
+        <div class="skill">
+            <i class="fa-solid fa-brain"></i>
+            Machine Learning
+        </div>
+
+        <div class="skill">
+            <i class="fa-brands fa-figma"></i>
+            Figma
+        </div>
+
+        <div class="skill">
+            <i class="fa-solid fa-globe"></i>
+            Web Development
+        </div>
+
+        <div class="skill">
+            <i class="fa-solid fa-mobile-screen"></i>
+            Mobile App Design
+        </div>
+
+        <div class="skill">
+            <i class="fa-solid fa-pen-ruler"></i>
+            UI/UX Design
+        </div>
     </div>
 </section>
 
@@ -236,15 +333,18 @@ footer{
 
     <div class="projects">
 
-        <div class="card">
-            <h3>EV Car Dashboard System</h3>
-            <p>
-                Designed an electric vehicle dashboard
-                using Figma as part of a Human Computer
-                Interaction group project.
-            </p>
-        </div>
+        <a href="evdashboardpage.html" class="project-link">
+            <div class="card">
+                <h3>EV Car Dashboard System</h3>
+                <p>
+                    Designed an electric vehicle dashboard
+                    using Figma as part of a Human Computer
+                    Interaction group project.
+                </p>
+            </div>
+        </a>
 
+        <a href="evdashboardpage.html" class="project-link">
         <div class="card">
             <h3>System Analysis & Design UI</h3>
             <p>
@@ -253,7 +353,9 @@ footer{
                 experience principles.
             </p>
         </div>
+        </a>
 
+        <a href="evdashboardpage.html" class="project-link">
         <div class="card">
             <h3>Web Application Prototype</h3>
             <p>
@@ -262,6 +364,7 @@ footer{
                 Development group project.
             </p>
         </div>
+        </a>
 
     </div>
 </section>
